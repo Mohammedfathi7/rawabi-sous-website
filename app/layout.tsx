@@ -1,0 +1,24 @@
+import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans_Arabic, Montserrat, Reem_Kufi } from "next/font/google";
+import "./globals.css";
+import { Header, Footer, WhatsAppFab } from "@/components/chrome";
+
+const font = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-ar" });
+const reem = Reem_Kufi({ subsets: ["arabic", "latin"], weight: "600", display: "swap", variable: "--font-reem" });
+const montserrat = Montserrat({ subsets: ["latin"], weight: "600", display: "swap", variable: "--font-montserrat" });
+
+export const metadata: Metadata = {
+  title: { default: "روابي سوس للتجارة الإلكترونية", template: "%s | روابي سوس" },
+  description: "شركة روابي سوس للتجارة الإلكترونية.. استثمارك التسويقي مضمون بقوة القانون. نتائج ومبيعات حقيقية، أو استرداد كامل لأموالك.",
+};
+export const viewport: Viewport = { themeColor: "#101010" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl" className={`${font.variable} ${reem.variable} ${montserrat.variable}`}>
+      <body className="font-sans">
+        <Header /><main>{children}</main><Footer /><WhatsAppFab />
+      </body>
+    </html>
+  );
+}

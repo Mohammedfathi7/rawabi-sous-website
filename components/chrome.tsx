@@ -1,0 +1,68 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X, MessageCircle } from "lucide-react";
+import { nav, site, services, wa } from "@/lib/content";
+import { Btn } from "./ui";
+import { Logo } from "./Logo";
+
+export function Header() {
+  const p = usePathname();
+  const [o, setO] = useState(false);
+  useEffect(() => setO(false), [p]);
+  const cls = (h: string) => `rounded-full px-4 py-2 text-[15px] transition ${p === h ? "bg-white/10 text-accent" : "text-mute hover:text-ink"}`;
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-[84px] max-w-6xl items-center gap-4 px-5">
+        <Logo size="header" />
+        <nav className="ms-auto hidden gap-1 md:flex" aria-label="التنقل الرئيسي">
+          {nav.map((n) => <Link key={n.href} href={n.href} className={cls(n.href)}>{n.label}</Link>)}
+        </nav>
+        <Btn href="/contact" className="ms-auto !px-5 !py-2 text-[15px] md:ms-0">استشارة مجانية</Btn>
+        <button className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden" aria-label="القائمة" aria-expanded={o} onClick={() => setO(!o)}>
+          {o ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+      <AnimatePresence>
+        {o && (
+          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden border-t border-line md:hidden" aria-label="قائمة الجوال">
+            <div className="flex flex-col p-4">{nav.map((n) => <Link key={n.href} href={n.href} className={cls(n.href)}>{n.label}</Link>)}</div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+export function Footer() {
+  const h = "mb-4 font-semibold text-ink";
+  return (
+    <footer className="border-t border-line bg-surface pb-8 pt-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-4">
+        <div className="md:col-span-1"><Logo size="footer" /><p className="mt-4 text-sm text-mute">استثمارك التسويقي مضمون بقوة القانون.</p></div>
+        <div><p className={h}>تصفح</p><ul className="space-y-2 text-sm text-mute">{nav.map((n) => <li key={n.href}><Link className="hover:text-accent" href={n.href}>{n.label}</Link></li>)}</ul></div>
+        <div><p className={h}>خدماتنا</p><ul className="space-y-2 text-sm text-mute">{services.map((s) => <li key={s.id}><Link className="hover:text-accent" href={`/services#${s.id}`}>{s.label}</Link></li>)}</ul></div>
+        <div><p className={h}>تواصل معنا</p>
+          <ul className="space-y-2 text-sm text-mute">
+            <li><a className="hover:text-accent" href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></li>
+            <li><bdi dir="ltr">{site.phone}</bdi></li>
+            <li>{site.hq}</li>
+            <li>{site.crLabel}: <bdi dir="ltr">{site.cr}</bdi></li>
+          </ul></div>
+      </div>
+      <p className="mx-auto mt-12 max-w-6xl border-t border-line px-5 pt-6 text-sm text-mute">© {new Date().getFullYear()} {site.full}. جميع الحقوق محفوظة.</p>
+    </footer>
+  );
+}
+
+export function WhatsAppFab() {
+  return (
+    <a href={wa()} target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"
+      className="fixed bottom-5 start-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-bg shadow-xl transition hover:scale-110">
+      <MessageCircle size={28} />
+    </a>
+  );
+}
