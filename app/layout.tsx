@@ -10,6 +10,11 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: "600", display: "swa
 export const metadata: Metadata = {
   title: { default: "روابي سوس للتجارة الإلكترونية", template: "%s | روابي سوس" },
   description: "شركة روابي سوس للتجارة الإلكترونية.. استثمارك التسويقي مضمون بقوة القانون. نتائج ومبيعات حقيقية، أو استرداد كامل لأموالك.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/favicon.png", type: "image/png" }],
+  },
 };
 export const viewport: Viewport = { themeColor: "#101010" };
 
