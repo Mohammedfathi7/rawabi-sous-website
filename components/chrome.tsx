@@ -7,6 +7,7 @@ import { Menu, X, MessageCircle } from "lucide-react";
 import { nav, site, services, wa } from "@/lib/content";
 import { Btn } from "./ui";
 import { Logo } from "./Logo";
+import { useConsent } from "./consent/ConsentProvider";
 
 export function Header() {
   const p = usePathname();
@@ -38,6 +39,7 @@ export function Header() {
 }
 
 export function Footer() {
+  const { openPreferences } = useConsent();
   const h = "mb-4 font-semibold text-ink";
   return (
     <footer className="border-t border-line bg-surface pb-8 pt-16">
@@ -47,13 +49,23 @@ export function Footer() {
         <div><p className={h}>خدماتنا</p><ul className="space-y-2 text-sm text-mute">{services.map((s) => <li key={s.id}><Link className="hover:text-accent" href={`/services#${s.id}`}>{s.label}</Link></li>)}</ul></div>
         <div><p className={h}>تواصل معنا</p>
           <ul className="space-y-2 text-sm text-mute">
-            <li><a className="hover:text-accent" href={`mailto:${site.email}`}><bdi dir="ltr">{site.email}</bdi></a></li>
-            <li><bdi dir="ltr">{site.phone}</bdi></li>
+            <li><a className="hover:text-accent" href={`mailto:${site.email}`}><span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.email}</span></a></li>
+            <li><a className="hover:text-accent" href="tel:+966571107827"><span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.phone}</span></a></li>
             <li>{site.hq}</li>
-            <li>{site.crLabel}: <bdi dir="ltr">{site.cr}</bdi></li>
+            <li>{site.crLabel}: <span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.cr}</span></li>
           </ul></div>
       </div>
-      <p className="mx-auto mt-12 max-w-6xl border-t border-line px-5 pt-6 text-sm text-mute">© {new Date().getFullYear()} {site.full}. جميع الحقوق محفوظة.</p>
+      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-3 border-t border-line px-5 pt-6 text-sm text-mute sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} {site.full}. جميع الحقوق محفوظة.</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <li><Link className="hover:text-accent" href="/privacy-policy">سياسة الخصوصية</Link></li>
+          <li>
+            <button type="button" className="hover:text-accent" onClick={openPreferences}>
+              إعدادات ملفات تعريف الارتباط
+            </button>
+          </li>
+        </ul>
+      </div>
     </footer>
   );
 }

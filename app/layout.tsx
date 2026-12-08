@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { IBM_Plex_Sans_Arabic, Montserrat, Reem_Kufi } from "next/font/google";
 import "./globals.css";
 import { Header, Footer, WhatsAppFab } from "@/components/chrome";
+import { ConsentProvider } from "@/components/consent/ConsentProvider";
+import { CookieConsent } from "@/components/consent/CookieConsent";
+import { TrackingGate } from "@/components/consent/TrackingGate";
+import { CONSENT_DEFAULTS_SCRIPT } from "@/lib/tracking";
 
 const font = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-ar" });
 const reem = Reem_Kufi({ subsets: ["arabic", "latin"], weight: "600", display: "swap", variable: "--font-reem" });
@@ -22,7 +27,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className={`${font.variable} ${reem.variable} ${montserrat.variable}`}>
       <body className="font-sans">
-        <Header /><main>{children}</main><Footer /><WhatsAppFab />
+        <Script id="consent-defaults" strategy="beforeInteractive">
+          {CONSENT_DEFAULTS_SCRIPT}
+        </Script>
+        <ConsentProvider>
+          <Header /><main>{children}</main><Footer /><WhatsAppFab />
+          <CookieConsent />
+          <TrackingGate />
+        </ConsentProvider>
       </body>
     </html>
   );
