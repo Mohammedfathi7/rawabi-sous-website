@@ -7,6 +7,20 @@ export type PrivacyContactRow = {
   whatsapp?: string;
 };
 
+const privacyContact: PrivacyContactRow[] = [
+  { label: "اسم الشركة", value: "شركة روابي سوس للتسويق الإلكتروني" },
+  { label: "رقم السجل التجاري", value: "7055304104", ltr: true },
+  { label: "البريد الإلكتروني", value: "B2B@rosos.org", ltr: true },
+  {
+    label: "رقم الجوال / الواتساب",
+    value: "+966 57 110 7827",
+    ltr: true,
+    tel: "tel:+966571107827",
+    whatsapp: "https://wa.me/966571107827",
+  },
+  { label: "العنوان", value: "الرياض، المملكة العربية السعودية" },
+];
+
 export const privacy = {
   eyebrow: "المستندات القانونية",
   title: "سياسة الخصوصية – شركة روابي سوس للتسويق الإلكتروني",
@@ -66,17 +80,5 @@ export const privacy = {
       lead: "لأي استفسارات تتعلق بسياسة الخصوصية أو إدارة بياناتك، يرجى التواصل معنا عبر:",
     },
   ],
-  contact: [
-    { label: "اسم الشركة", value: "شركة روابي سوس للتسويق الإلكتروني" },
-    { label: "رقم السجل التجاري", value: "7055304104", ltr: true },
-    { label: "البريد الإلكتروني", value: "B2B@rosos.org", ltr: true },
-    {
-      label: "رقم الجوال / الواتساب",
-      value: "+966 57 110 7827",
-      ltr: true,
-      tel: "tel:+966571107827",
-      whatsapp: "https://wa.me/966571107827",
-    },
-    { label: "العنوان", value: "الرياض، المملكة العربية السعودية" },
-  ] satisfies PrivacyContactRow[],
+  contact: privacyContact,
 };
