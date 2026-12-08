@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
                 )}
                 {section.id === "contact" && (
                   <ul className="mt-6 space-y-4">
-                    {privacy.contact.map((row) => (
+                    {privacy.contact.map((row: PrivacyContactRow) => (
                       <li key={row.label} className="rounded-2xl border border-line bg-surface2 px-4 py-3">
                         <span className="block text-sm text-mute">{row.label}</span>
                         <span className={`mt-1 block font-semibold ${row.pending ? "text-accent" : "text-ink"}`}>
