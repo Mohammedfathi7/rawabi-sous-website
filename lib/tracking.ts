@@ -1,24 +1,21 @@
 import { clearNonEssentialCookies, type TrackingPermission } from "./consent";
 
 /**
- * Tracking IDs are opt-in via public env vars. Leave them empty until the
- * client supplies real Google / ads identifiers. Never hard-code IDs here.
+ * Tracking IDs come only from public env vars. Do not hard-code IDs in UI.
  *
- * After the IDs are available:
- * 1. Set the matching NEXT_PUBLIC_* variable locally and in Hostinger.
- * 2. Redeploy so the client bundle picks up the value (these are build-time).
- * 3. Consent still gates loading: analytics scripts need Analytics consent,
- *    advertising scripts need Marketing consent.
- *
- * NEXT_PUBLIC_GTM_ID              e.g. GTM-XXXXXXX
- * NEXT_PUBLIC_GA_MEASUREMENT_ID   e.g. G-XXXXXXXX
- * NEXT_PUBLIC_GOOGLE_ADS_ID       e.g. AW-XXXXXXXXX
+ * NEXT_PUBLIC_GTM_ID is required to load the client GTM container
+ * (GTM-P85JXR3L). Set it in .env.local and in Hostinger, then rebuild.
+ * GA4 / Google Ads tags belong inside that container — do not set
+ * NEXT_PUBLIC_GA_MEASUREMENT_ID or NEXT_PUBLIC_GOOGLE_ADS_ID unless
+ * separate IDs are supplied later.
  */
 export const trackingConfig = {
   gtmId: process.env.NEXT_PUBLIC_GTM_ID?.trim() || "",
   gaId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "",
   adsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "",
 };
+
+export const GTM_SCRIPT_ID = "rawabi-gtm";
 
 declare global {
   interface Window {
@@ -41,48 +38,62 @@ export function updateConsentMode(permission: TrackingPermission) {
   if (typeof window === "undefined") return;
   ensureGtagQueue();
   window.__rawabiConsent = permission;
-  window.gtag?.("consent", "update", {
+  const consent = {
     analytics_storage: permission.analytics ? "granted" : "denied",
     ad_storage: permission.marketing ? "granted" : "denied",
     ad_user_data: permission.marketing ? "granted" : "denied",
     ad_personalization: permission.marketing ? "granted" : "denied",
-  });
+  } as const;
+  window.gtag?.("consent", "update", consent);
+  window.dataLayer?.push({ event: "consent_update", ...consent });
   window.dispatchEvent(new CustomEvent("rawabi-consent-change", { detail: permission }));
 }
 
 function injectExternalScript(id: string, src: string) {
-  if (document.getElementById(id)) return;
+  if (document.getElementById(id)) return false;
   const script = document.createElement("script");
   script.id = id;
   script.async = true;
   script.src = src;
   script.dataset.consentScript = "true";
   document.head.appendChild(script);
+  return true;
 }
 
-function injectInlineScript(id: string, code: string) {
-  if (document.getElementById(id)) return;
-  const script = document.createElement("script");
-  script.id = id;
-  script.dataset.consentScript = "true";
-  script.text = code;
-  document.head.appendChild(script);
-}
+let gtmLoadStarted = false;
 
 function removeInjectedTracking() {
+  gtmLoadStarted = false;
   document.querySelectorAll("[data-consent-script]").forEach((el) => el.remove());
+  document.querySelectorAll('script[src*="googletagmanager.com/gtm.js"]').forEach((el) => el.remove());
 }
 
 function isSafeTrackingId(id: string) {
   return /^[A-Z0-9-]+$/i.test(id);
 }
 
+export function shouldLoadGtm(permission: TrackingPermission, gtmId = trackingConfig.gtmId) {
+  return Boolean(gtmId) && isSafeTrackingId(gtmId) && (permission.analytics || permission.marketing);
+}
+
+function gtmAlreadyInDom(id: string) {
+  return Boolean(
+    document.getElementById(GTM_SCRIPT_ID) ||
+      document.querySelector(`script[src*="googletagmanager.com/gtm.js?id=${id}"]`) ||
+      document.querySelector('script[src*="googletagmanager.com/gtm.js"]'),
+  );
+}
+
 function loadGtm(id: string) {
   if (!isSafeTrackingId(id)) return;
-  injectInlineScript(
-    "rawabi-gtm",
-    `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;j.setAttribute('data-consent-script','true');f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`,
-  );
+  if (gtmLoadStarted || gtmAlreadyInDom(id)) {
+    gtmLoadStarted = true;
+    return;
+  }
+  gtmLoadStarted = true;
+  ensureGtagQueue();
+  window.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  injectExternalScript(GTM_SCRIPT_ID, `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`);
 }
 
 function loadGtagProperty(id: string) {
@@ -99,7 +110,7 @@ export function syncTrackingScripts(permission: TrackingPermission) {
   updateConsentMode(permission);
 
   const { gtmId, gaId, adsId } = trackingConfig;
-  const needsGtm = Boolean(gtmId) && (permission.analytics || permission.marketing);
+  const needsGtm = shouldLoadGtm(permission, gtmId);
   const needsGa = Boolean(gaId) && permission.analytics && !gtmId;
   const needsAds = Boolean(adsId) && permission.marketing && !gtmId;
 
