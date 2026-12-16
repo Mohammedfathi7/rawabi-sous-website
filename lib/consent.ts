@@ -61,10 +61,17 @@ export function createConsent(analytics: boolean, marketing: boolean, timestamp 
   };
 }
 
+function browserWindow(): Window | null {
+  const scoped = globalThis as typeof globalThis & { window?: Window };
+  if (scoped.window) return scoped.window;
+  return typeof window === "undefined" ? null : window;
+}
+
 export function readStoredConsent(): ConsentPrefs | null {
-  if (typeof window === "undefined") return null;
+  const current = browserWindow();
+  if (!current) return null;
   try {
-    return parseConsent(window.localStorage.getItem(CONSENT_STORAGE_KEY));
+    return parseConsent(current.localStorage.getItem(CONSENT_STORAGE_KEY));
   } catch {
     return null;
   }

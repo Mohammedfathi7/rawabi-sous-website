@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
-import { Btn, Card, Chip, Head, Shell } from "@/components/ui";
+import { Btn, Card, Chip, Head, Shell, btnClass } from "@/components/ui";
+import { WhatsAppAnchor } from "@/components/WhatsAppAnchor";
 import { HeroSlides, Marquee, Reveal } from "@/components/motion";
 import { site, hero, platforms, trust, steps, services, guarantee, contact, wa } from "@/lib/content";
 
@@ -82,7 +83,7 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-xl text-mute">فريق مستشارينا جاهز لتصميم خطتك التسويقية وصياغة عقدك الضامن للأرباح.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Btn href="/contact">{contact.formTitle}</Btn>
-            <Btn href={wa()} v="wa" ext>{contact.waBtn}</Btn>
+            <WhatsAppAnchor href={wa()} className={btnClass("wa")}>{contact.waBtn}</WhatsAppAnchor>
           </div>
         </Reveal>
       </Shell>

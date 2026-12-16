@@ -2,14 +2,19 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "./motion";
 
+const btnVariants = {
+  primary: "bg-accent text-bg hover:shadow-[0_10px_30px_-8px_rgba(46,230,166,.65)]",
+  ghost: "border border-white/25 text-ink hover:border-accent hover:text-accent",
+  wa: "bg-[#25D366] text-bg hover:shadow-[0_10px_30px_-8px_rgba(37,211,102,.6)]",
+};
+
+export function btnClass(v: keyof typeof btnVariants = "primary", className = "") {
+  return `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-300 hover:-translate-y-0.5 ${btnVariants[v]} ${className}`;
+}
+
 export function Btn({ href, children, v = "primary", ext, className = "" }:
   { href: string; children: React.ReactNode; v?: "primary" | "ghost" | "wa"; ext?: boolean; className?: string }) {
-  const vs = {
-    primary: "bg-accent text-bg hover:shadow-[0_10px_30px_-8px_rgba(46,230,166,.65)]",
-    ghost: "border border-white/25 text-ink hover:border-accent hover:text-accent",
-    wa: "bg-[#25D366] text-bg hover:shadow-[0_10px_30px_-8px_rgba(37,211,102,.6)]",
-  };
-  const c = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-300 hover:-translate-y-0.5 ${vs[v]} ${className}`;
+  const c = btnClass(v, className);
   return ext ? <a href={href} target="_blank" rel="noopener noreferrer" className={c}>{children}</a>
              : <Link href={href} className={c}>{children}</Link>;
 }

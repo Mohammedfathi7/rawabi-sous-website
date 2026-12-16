@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MessageCircle, Phone } from "lucide-react";
 import { PageHero, Shell } from "@/components/ui";
+import { WhatsAppAnchor } from "@/components/WhatsAppAnchor";
 import { privacy, type PrivacyContactRow } from "@/lib/privacy";
 
 function Ltr({ children }: { children: React.ReactNode }) {
@@ -21,9 +22,9 @@ function ContactValue({ row }: { row: PrivacyContactRow }) {
           <a href={row.tel} className={action} aria-label="اتصال">
             <Phone size={16} />
           </a>
-          <a href={row.whatsapp} className={action} aria-label="واتساب" target="_blank" rel="noopener noreferrer">
+          <WhatsAppAnchor href={row.whatsapp} className={action} ariaLabel="واتساب">
             <MessageCircle size={16} />
-          </a>
+          </WhatsAppAnchor>
         </span>
       </span>
     );
