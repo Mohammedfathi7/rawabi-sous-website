@@ -6,11 +6,12 @@ import { Header, Footer, WhatsAppFab } from "@/components/chrome";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { TrackingGate } from "@/components/consent/TrackingGate";
-import { CONSENT_DEFAULTS_SCRIPT } from "@/lib/tracking";
+import { CONSENT_DEFAULTS_SCRIPT, gtmHeadSnippet, trackingConfig } from "@/lib/tracking";
 
 const font = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-ar" });
 const reem = Reem_Kufi({ subsets: ["arabic", "latin"], weight: "600", display: "swap", variable: "--font-reem" });
 const montserrat = Montserrat({ subsets: ["latin"], weight: "600", display: "swap", variable: "--font-montserrat" });
+const gtmSnippet = gtmHeadSnippet(trackingConfig.gtmId);
 
 export const metadata: Metadata = {
   title: { default: "روابي سوس للتجارة الإلكترونية", template: "%s | روابي سوس" },
@@ -26,10 +27,17 @@ export const viewport: Viewport = { themeColor: "#101010" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={`${font.variable} ${reem.variable} ${montserrat.variable}`}>
-      <body className="font-sans">
+      <head>
         <Script id="consent-defaults" strategy="beforeInteractive">
           {CONSENT_DEFAULTS_SCRIPT}
         </Script>
+        {gtmSnippet ? (
+          <Script id="gtm-base" strategy="beforeInteractive">
+            {gtmSnippet}
+          </Script>
+        ) : null}
+      </head>
+      <body className="font-sans">
         <ConsentProvider>
           <Header /><main>{children}</main><Footer /><WhatsAppFab />
           <CookieConsent />

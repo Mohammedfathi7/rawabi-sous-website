@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FileText, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Card, PageHero, Shell, btnClass } from "@/components/ui";
-import { WhatsAppAnchor } from "@/components/WhatsAppAnchor";
+import { Btn, Card, PageHero, Shell } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
 import { contact, site, wa } from "@/lib/content";
 
@@ -22,7 +21,7 @@ export default function Contact() {
         <Card>
           <h3 className="mb-3 text-xl font-bold">التواصل السريع المباشر عبر الواتساب</h3>
           <p className="mb-6 text-mute">{contact.waText}</p>
-          <WhatsAppAnchor href={wa()} className={btnClass("wa", "w-full")}><MessageCircle size={20} /> {contact.waBtn}</WhatsAppAnchor>
+          <Btn href={wa()} v="wa" ext className="w-full"><MessageCircle size={20} /> {contact.waBtn}</Btn>
           <h3 className="mb-4 mt-10 text-xl font-bold">أرقام الاتصال والمقر الرئيسي</h3>
           <ul className="space-y-5">
             {rows.map((r) => (

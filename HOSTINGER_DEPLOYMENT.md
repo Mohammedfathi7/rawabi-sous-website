@@ -144,7 +144,7 @@ Optional:
 
 ```env
 NEXT_PUBLIC_WHATSAPP_NUMBER=966571107827
-NEXT_PUBLIC_GTM_ID=GTM-P85JXR3L
+NEXT_PUBLIC_GTM_ID=GTM-NLKWCH3L
 CONSULT_STORE_PATH=
 ```
 
@@ -157,6 +157,7 @@ CONSULT_STORE_PATH=
 | `SMTP_PASSWORD` | No | Mailbox password; never commit |
 | `CONSULT_TO_EMAIL` | No | Inbox that receives consultation requests |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Yes | Digits only; baked in at **build** time |
+| `NEXT_PUBLIC_GTM_ID` | Yes | `GTM-NLKWCH3L`. Installed once in `<head>`. Baked in at **build** time, so changing it in hPanel requires a redeploy. Consent Mode still denies analytics and ads until the visitor chooses. |
 | `CONSULT_STORE_PATH` | No | Optional file path for JSONL copies of submissions |
 
 If `SMTP_HOST`, `SMTP_USER`, or `SMTP_PASSWORD` is missing, `/api/consult` returns **503** (`not_configured`). If SMTP is set but sending fails, it returns **502** (`send_failed`).

@@ -4,8 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, AlertTriangle, Loader2, MessageCircle } from "lucide-react";
 import { validate, type Errors, type FormData } from "@/lib/validate";
 import { serviceOptions, wa, contact } from "@/lib/content";
-import { btnClass } from "./ui";
-import { WhatsAppAnchor } from "./WhatsAppAnchor";
+import { Btn } from "./ui";
 
 const fields = [
   { k: "business", l: "اسم المنشأة / العيادة / المتجر", type: "text", ac: "organization" },
@@ -43,7 +42,7 @@ export function ContactForm() {
       <CheckCircle2 className="mx-auto mb-4 text-accent" size={56} />
       <h3 className="text-2xl font-bold">تم استلام طلبك بنجاح</h3>
       <p className="mx-auto mt-3 max-w-sm text-mute">شكراً {d.contact}. سيتواصل معك فريق روابي سوس لجدولة استشارتك المجانية.</p>
-      <WhatsAppAnchor href={wa()} className={btnClass("wa", "mt-6")}><MessageCircle size={18} /> تواصل عبر الواتساب</WhatsAppAnchor>
+      <Btn href={wa()} v="wa" ext className="mt-6"><MessageCircle size={18} /> تواصل عبر الواتساب</Btn>
     </div>
   );
 
@@ -74,7 +73,7 @@ export function ContactForm() {
       {st === "fail" && (
         <div role="alert" className="mb-5 flex gap-3 rounded-2xl border border-red-400/40 bg-red-400/10 p-4 text-sm">
           <AlertTriangle className="shrink-0 text-red-300" size={20} />
-          <p>تعذر إرسال الطلب حالياً. أعد المحاولة أو تواصل معنا مباشرة عبر <WhatsAppAnchor href={wa()} className="font-semibold text-accent underline">الواتساب</WhatsAppAnchor>.</p>
+          <p>تعذر إرسال الطلب حالياً. أعد المحاولة أو تواصل معنا مباشرة عبر <a className="font-semibold text-accent underline" href={wa()} target="_blank" rel="noopener noreferrer">الواتساب</a>.</p>
         </div>
       )}
       <button disabled={st === "loading"} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-bg transition hover:shadow-[0_10px_30px_-8px_rgba(46,230,166,.65)] disabled:opacity-60">

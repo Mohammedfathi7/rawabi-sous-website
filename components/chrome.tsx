@@ -7,7 +7,6 @@ import { Menu, X, MessageCircle } from "lucide-react";
 import { nav, site, services, wa } from "@/lib/content";
 import { Btn } from "./ui";
 import { Logo } from "./Logo";
-import { WhatsAppAnchor } from "./WhatsAppAnchor";
 import { useConsent } from "./consent/ConsentProvider";
 
 export function Header() {
@@ -73,9 +72,9 @@ export function Footer() {
 
 export function WhatsAppFab() {
   return (
-    <WhatsAppAnchor href={wa()} ariaLabel="تواصل عبر واتساب"
+    <a href={wa()} target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"
       className="fixed bottom-5 start-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-bg shadow-xl transition hover:scale-110">
       <MessageCircle size={28} />
-    </WhatsAppAnchor>
+    </a>
   );
 }
