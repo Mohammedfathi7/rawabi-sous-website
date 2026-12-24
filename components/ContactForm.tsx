@@ -7,10 +7,10 @@ import { serviceOptions, wa, contact } from "@/lib/content";
 import { Btn } from "./ui";
 
 const fields = [
-  { k: "business", l: "اسم المنشأة / العيادة / المتجر", type: "text", ac: "organization" },
-  { k: "contact", l: "اسم المسؤول عن التواصل", type: "text", ac: "name" },
+  { k: "business", l: "اسم الشركة أو المتجر", type: "text", ac: "organization" },
+  { k: "contact", l: "الاسم", type: "text", ac: "name" },
   { k: "contactRepresentativeName", l: "اسم ممثل التواصل (إن وجد)", type: "text", ac: "name" },
-  { k: "mobile", l: "رقم الجوال", type: "tel", ac: "tel" },
+  { k: "mobile", l: "رقم الجوال أو الواتساب", type: "tel", ac: "tel" },
 ] as const;
 
 export function ContactForm() {
@@ -49,7 +49,8 @@ export function ContactForm() {
   const base = "w-full rounded-2xl border bg-bg px-4 py-3 text-ink placeholder:text-mute/60 transition focus:border-accent";
   return (
     <form onSubmit={submit} noValidate>
-      <h3 className="mb-6 text-2xl font-bold">{contact.formTitle}</h3>
+      <h3 className="mb-2 text-2xl font-bold">{contact.formTitle}</h3>
+      <p className="mb-6 text-sm text-mute">{contact.formNote}</p>
       {fields.map((f) => (
         <div key={f.k} className="mb-5">
           <label htmlFor={f.k} className="mb-2 block text-sm font-semibold">{f.l}</label>
@@ -62,10 +63,10 @@ export function ContactForm() {
         </div>
       ))}
       <div className="mb-6">
-        <label htmlFor="service" className="mb-2 block text-sm font-semibold">الخدمة المطلوبة</label>
+        <label htmlFor="service" className="mb-2 block text-sm font-semibold">الباقة أو الخدمة المطلوبة</label>
         <select id="service" value={d.service} onChange={on("service")} aria-invalid={!!err.service}
           className={`${base} ${err.service ? "border-red-400" : "border-line"}`}>
-          <option value="" disabled>اختر الخدمة</option>
+          <option value="" disabled>اختر الباقة أو الخدمة</option>
           {serviceOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
         {err.service && <p className="mt-1 text-sm text-red-300">{err.service}</p>}

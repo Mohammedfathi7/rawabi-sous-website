@@ -14,8 +14,8 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: "600", display: "swa
 const gtmSnippet = gtmHeadSnippet(trackingConfig.gtmId);
 
 export const metadata: Metadata = {
-  title: { default: "روابي سوس للتجارة الإلكترونية", template: "%s | روابي سوس" },
-  description: "شركة روابي سوس للتجارة الإلكترونية.. استثمارك التسويقي مضمون بقوة القانون. نتائج ومبيعات حقيقية، أو استرداد كامل لأموالك.",
+  title: { default: "شركة روابي سوس للتسويق الإلكتروني", template: "%s | روابي سوس" },
+  description: "نبني حضورك الرقمي باحترافية، ونضاعف مبيعاتك عبر باقات تسويقية تنافسية، وإدارة متكاملة للحملات الإعلانية وكبرى منصات التجارة الإلكترونية، وتطوير المواقع والتطبيقات وفق خطط بيع مدروسة.",
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     shortcut: [{ url: "/favicon.png", type: "image/png" }],

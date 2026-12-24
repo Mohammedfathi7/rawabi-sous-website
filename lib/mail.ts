@@ -69,11 +69,11 @@ export function buildConsultEmail(data: FormData, submittedAt: Date) {
   const subject = "طلب استشارة جديد - روابي سوس";
   const text = [
     "طلب استشارة جديد — شركة روابي سوس للتجارة الإلكترونية",
-    `اسم المنشأة: ${data.business.trim()}`,
-    `اسم المسؤول: ${data.contact.trim()}`,
+    `اسم الشركة أو المتجر: ${data.business.trim()}`,
+    `الاسم: ${data.contact.trim()}`,
     `اسم ممثل التواصل: ${data.contactRepresentativeName.trim() || "غير محدد"}`,
-    `رقم الجوال: ${data.mobile}`,
-    `الخدمة المطلوبة: ${serviceLabel(data.service)}`,
+    `رقم الجوال أو الواتساب: ${data.mobile}`,
+    `الباقة أو الخدمة المطلوبة: ${serviceLabel(data.service)}`,
     `تاريخ الإرسال: ${formatRiyadhDate(submittedAt)}`,
   ].join("\n");
 
@@ -108,11 +108,11 @@ export function buildConsultEmail(data: FormData, submittedAt: Date) {
                 وصل طلب استشارة جديد عبر نموذج الموقع. تفاصيل العميل أدناه.
               </p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ece8f4;border-radius:12px;overflow:hidden;">
-                ${row("اسم المنشأة / الشركة", business)}
-                ${row("اسم المسؤول عن التواصل", contact)}
+                ${row("اسم الشركة أو المتجر", business)}
+                ${row("الاسم", contact)}
                 ${row("اسم ممثل التواصل", representative)}
-                ${row("رقم الجوال", `<span dir="ltr">${mobile}</span>`)}
-                ${row("الخدمة المطلوبة", service)}
+                ${row("رقم الجوال أو الواتساب", `<span dir="ltr">${mobile}</span>`)}
+                ${row("الباقة أو الخدمة المطلوبة", service)}
                 ${row("تاريخ ووقت الإرسال", when)}
               </table>
             </td>

@@ -1,4 +1,5 @@
 import { parsePhoneNumberFromString } from "libphonenumber-js";
+import { serviceOptions } from "./content";
 
 export type FormData = {
   business: string;
@@ -8,7 +9,7 @@ export type FormData = {
   service: string;
 };
 export type Errors = Partial<Record<keyof FormData, string>>;
-export const SERVICE_VALUES = ["pay", "mkt", "creative"];
+export const SERVICE_VALUES = serviceOptions.map((option) => option.value);
 
 const LIMITS = {
   business: 120,
@@ -29,12 +30,12 @@ export function normalizeMobile(raw: string): string | null {
 
 export function validate(d: FormData): Errors {
   const e: Errors = {};
-  if (d.business.trim().length < 2 || d.business.trim().length > LIMITS.business) e.business = "أدخل اسم المنشأة / العيادة / المتجر";
-  if (d.contact.trim().length < 2 || d.contact.trim().length > LIMITS.contact) e.contact = "أدخل اسم المسؤول عن التواصل";
+  if (d.business.trim().length < 2 || d.business.trim().length > LIMITS.business) e.business = "أدخل اسم الشركة أو المتجر";
+  if (d.contact.trim().length < 2 || d.contact.trim().length > LIMITS.contact) e.contact = "أدخل الاسم";
   const representative = d.contactRepresentativeName.trim();
   if (representative.length > LIMITS.contactRepresentativeName) e.contactRepresentativeName = "اسم ممثل التواصل أطول من الحد المسموح";
-  if (!normalizeMobile(d.mobile)) e.mobile = "أدخل رقم جوال دولي صحيح يبدأ برمز الدولة، مثال: +9665XXXXXXXX";
-  if (!SERVICE_VALUES.includes(d.service) || d.service.length > LIMITS.service) e.service = "اختر الخدمة المطلوبة";
+  if (!normalizeMobile(d.mobile)) e.mobile = "أدخل رقم الجوال أو الواتساب بصيغة دولية، مثال: +9665XXXXXXXX";
+  if (!SERVICE_VALUES.includes(d.service) || d.service.length > LIMITS.service) e.service = "اختر الباقة أو الخدمة المطلوبة";
   return e;
 }
 

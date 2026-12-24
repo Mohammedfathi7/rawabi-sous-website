@@ -16,12 +16,12 @@ export function Header() {
   const cls = (h: string) => `rounded-full px-4 py-2 text-[15px] transition ${p === h ? "bg-white/10 text-accent" : "text-mute hover:text-ink"}`;
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-[84px] max-w-6xl items-center gap-4 px-5">
+      <div className="mx-auto flex h-[92px] max-w-6xl items-center gap-4 px-5 sm:h-[100px]">
         <Logo size="header" />
         <nav className="ms-auto hidden gap-1 md:flex" aria-label="التنقل الرئيسي">
           {nav.map((n) => <Link key={n.href} href={n.href} className={cls(n.href)}>{n.label}</Link>)}
         </nav>
-        <Btn href="/contact" className="ms-auto !px-5 !py-2 text-[15px] md:ms-0">استشارة مجانية</Btn>
+        <Btn href={wa()} v="wa" ext className="ms-auto !px-5 !py-2 text-[15px] md:ms-0">استشارة مجانية عبر الواتساب</Btn>
         <button className="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden" aria-label="القائمة" aria-expanded={o} onClick={() => setO(!o)}>
           {o ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -44,7 +44,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-surface pb-8 pt-16">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-4">
-        <div className="md:col-span-1"><Logo size="footer" /><p className="mt-4 text-sm text-mute">استثمارك التسويقي مضمون بقوة القانون.</p></div>
+        <div className="md:col-span-1"><Logo size="footer" /><p className="mt-4 text-sm text-mute">{site.slogan}</p></div>
         <div><p className={h}>تصفح</p><ul className="space-y-2 text-sm text-mute">{nav.map((n) => <li key={n.href}><Link className="hover:text-accent" href={n.href}>{n.label}</Link></li>)}</ul></div>
         <div><p className={h}>خدماتنا</p><ul className="space-y-2 text-sm text-mute">{services.map((s) => <li key={s.id}><Link className="hover:text-accent" href={`/services#${s.id}`}>{s.label}</Link></li>)}</ul></div>
         <div><p className={h}>تواصل معنا</p>

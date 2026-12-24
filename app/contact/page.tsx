@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "تواصل معنا" };
 
 export default function Contact() {
   const rows = [
-    { i: Phone, l: "الهاتف الموحد", v: <a href="tel:+966571107827"><span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.phone}</span></a> },
+    { i: Phone, l: "رقم التواصل والواتساب", v: <a href="tel:+966571107827"><span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.phone}</span></a> },
     { i: Mail, l: "البريد الإلكتروني لقطاع الأعمال", v: <a href={`mailto:${site.email}`}><span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.email}</span></a> },
     { i: MapPin, l: "المقر الرئيسي", v: site.hq },
     { i: FileText, l: site.crLabel, v: <span dir="ltr" style={{ unicodeBidi: "isolate" }}>{site.cr}</span> },

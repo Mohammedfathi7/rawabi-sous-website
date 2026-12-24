@@ -10,7 +10,7 @@ const base = (): FormData => ({
   contact: "محمد أحمد",
   contactRepresentativeName: "",
   mobile: "+966512345678",
-  service: "pay",
+  service: "ads",
 });
 
 function assert(cond: unknown, msg: string) {
@@ -36,7 +36,7 @@ const missingRep = parseConsultPayload({
   business: "عيادة النور",
   contact: "محمد أحمد",
   mobile: "+201012345678",
-  service: "pay",
+  service: "ads",
 });
 assert(missingRep?.contactRepresentativeName === "", "missing representative becomes empty string");
 assert(missingRep?.mobile === "+201012345678", "Egypt number accepted without representative");
@@ -56,7 +56,7 @@ const nullRep = parseConsultPayload({
   contact: "محمد أحمد",
   contactRepresentativeName: null,
   mobile: "+966512345678",
-  service: "pay",
+  service: "ads",
 });
 assert(nullRep?.contactRepresentativeName === "", "null representative is accepted as empty");
 
